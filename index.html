@@ -279,15 +279,68 @@ td small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
  font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;
  background:rgba(245,158,11,.16);color:var(--accent);border:1px solid rgba(245,158,11,.35)
 }
+.col-row{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.sw{
+ width:28px;height:28px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.18);
+ cursor:pointer;flex:none;transition:transform .12s ease,border-color .12s ease
+}
+.sw.on{border-color:#fff;transform:scale(1.14);box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+.col-pick{
+ width:36px;height:30px;padding:2px;border-radius:8px;border:1px solid var(--border-strong);
+ background:#091120;cursor:pointer;flex:none
+}
 
-/* OBS Overlay mode */
-body.ov{background:transparent;padding:0}
-.bar{position:fixed;left:24px;bottom:24px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.55);border-radius:10px;overflow:hidden;min-width:760px}
-.r1{display:flex;align-items:stretch}.r1>div{padding:9px 16px;display:flex;align-items:center;gap:8px}
-#o1{background:#0b3d91;font-size:24px;text-transform:uppercase}#o2{background:#111827;color:#fbbf24;font-size:32px}#o3{background:#1f2937;font-size:17px}
-#o4{background:#16213a;font-size:17px;flex:1;justify-content:space-between;gap:20px}#o4 div{font-weight:600}#o4 b{color:#fbbf24}
-.r2{display:flex;justify-content:space-between;align-items:center;background:#0b1220;padding:7px 16px;font-size:16px;gap:14px}
-.r2 .chips{padding:0;min-height:0}.r2 .chips span{min-width:26px;height:26px;font-size:12px}
+/* OBS Broadcast Overlay mode */
+body.ov{background:transparent;padding:0;overflow:hidden}
+.bar{
+ position:fixed;left:24px;bottom:24px;
+ width:min(860px,calc(100vw - 48px));
+ font-weight:700;border-radius:14px;overflow:hidden;
+ background:rgba(9,14,26,.92);
+ border:1px solid rgba(255,255,255,.14);
+ box-shadow:0 16px 42px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.4);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.ov-accent{height:4px;width:100%;background:linear-gradient(90deg,#2563eb,#059669)}
+.r1{display:flex;align-items:stretch;flex-wrap:nowrap}
+.r1>div{padding:10px 16px;display:flex;align-items:center;gap:10px}
+#o1{
+ font-size:20px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;
+ color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);
+ min-width:130px;justify-content:center;
+ border-right:1px solid rgba(255,255,255,.14);
+}
+#o2{
+ background:linear-gradient(180deg,rgba(15,23,42,.95),rgba(9,13,24,.98));
+ padding:8px 18px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+ border-right:1px solid rgba(255,255,255,.1);min-width:132px;
+}
+.o2-sc{font-size:32px;font-weight:900;color:#fbbf24;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(251,191,36,.28)}
+.o2-ov{font-size:12px;font-weight:700;color:#cbd5e1;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+#o4{
+ background:linear-gradient(180deg,rgba(19,30,52,.92),rgba(13,20,36,.96));
+ font-size:15px;flex:1;justify-content:space-between;gap:18px;min-width:0;
+}
+.o-bat{display:flex;flex-direction:column;gap:3px;min-width:0}
+.o-brow{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;color:#e2e8f0}
+.o-brow.st{color:#fff;font-weight:800}
+.o-arr{color:#fbbf24;font-size:12px}
+.o-brow b{color:#fbbf24;font-variant-numeric:tabular-nums;margin-left:4px}
+.o-brow span.ob{color:#94a3b8;font-weight:500;font-size:13px}
+.o-bowl{
+ display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
+ padding-left:16px;border-left:1px solid rgba(255,255,255,.1);white-space:nowrap;
+}
+.o-bname{font-size:13px;color:#93c5fd;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.o-bfig{font-size:17px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.r2{
+ display:flex;justify-content:space-between;align-items:center;
+ background:rgba(6,10,19,.96);border-top:1px solid rgba(255,255,255,.09);
+ padding:8px 16px;font-size:13.5px;gap:14px;color:#cbd5e1;
+}
+#o5{font-weight:600;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.ov-fh{background:#ef4444;color:#fff;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:900;letter-spacing:.5px;box-shadow:0 0 12px rgba(239,68,68,.6)}
+.r2 .chips{padding:0;min-height:0}.r2 .chips span{min-width:27px;height:27px;font-size:12px}
 </style>
 </head>
 <body>
@@ -303,10 +356,21 @@ const Q=new URLSearchParams(location.search),OV=Q.get('view')==='overlay',$=id=>
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 const room=(Q.get('room')||ls('cs-room')||Math.random().toString(36).slice(2,8)).toUpperCase();ls('cs-room',room);
+const SWATCHES=['#2563eb','#059669','#dc2626','#d97706','#7c3aed','#0891b2','#db2777','#475569'];
+const DEF_TC=['#2563eb','#059669'];
+const teamColors=(M=S)=>Array.isArray(M?.tc)&&M.tc.length===2?M.tc:DEF_TC;
+function shade(hex,amt){
+ const h=String(hex||'#2563eb').replace('#','');
+ const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);
+ if(isNaN(n))return'#1e3a8a';
+ const cl=v=>Math.max(0,Math.min(255,v));
+ return'#'+((1<<24)+(cl((n>>16)+amt)<<16)+(cl(((n>>8)&255)+amt)<<8)+cl((n&255)+amt)).toString(16).slice(1);
+}
 const ob=b=>Math.floor(b/6)+'.'+b%6,cls=l=>/W$/.test(l)?'w':l==='4'?'f':l==='6'?'s':/^(Wd|NB|B|LB)/.test(l)?'e':'';
 const mkInn=bat=>({bat,bowl:1-bat,r:0,w:0,b:0,ex:{wd:0,nb:0,by:0,lb:0},bt:[],st:-1,ns:-1,bw:[],cb:-1,lq:-1,ov:[],ovr:0,fow:[],fh:false,pend:'open',dis:-1,od:false,fresh:false});
-let S;try{S=JSON.parse(ls('cs-state-'+room))}catch(e){}
 const ok=d=>d&&Array.isArray(d.inns)&&Array.isArray(d.t);
+let S;try{S=JSON.parse(ls('cs-state-'+room))}catch(e){}
+if(!OV&&!ok(S)){try{const ms=JSON.parse(ls('cs-matches')||'[]');const ip=ms.find(m=>ok(m)&&!m.res);if(ip)S=ip}catch(e){}}
 const cur=()=>S.inns[S.inn];
 function info(M=S){const I=M.inns[M.inn];if(!I)return'';if(M.res)return M.res;if(M.inn===0)return I.b?'CRR '+(I.r*6/I.b).toFixed(2):'';
  const tg=M.inns[0].r+1,need=tg-I.r,left=M.max*6-I.b;return'Target '+tg+' · Need '+need+' off '+left+' balls'+(left>0&&I.b?' · RRR '+(need*6/left).toFixed(2):'')}
@@ -317,22 +381,49 @@ function chips(l){return l.map(x=>`<span class="${cls(x)}">${esc(x)}</span>`).jo
 
 if(OV){
  document.body.className='ov';
- $('app').innerHTML='<div class="bar"><div class="r1"><div id="o1"></div><div id="o2"></div><div id="o3"></div><div id="o4"></div></div><div class="r2"><span id="o5"></span><span class="chips" id="o6"></span></div></div>';
+ $('app').innerHTML='<div class="bar"><div class="ov-accent" id="oa"></div><div class="r1"><div id="o1"></div><div id="o2"></div><div id="o4"></div></div><div class="r2"><span id="o5"></span><span class="chips" id="o6"></span></div></div>';
  const draw=()=>{if(!ok(S))return;const I=cur();if(!I)return;
-  $('o1').textContent=S.t[I.bat];$('o2').textContent=I.r+'/'+I.w;$('o3').textContent=ob(I.b)+' ov / '+S.max;
-  const B=[I.st,I.ns].map(i=>I.bt[i]?`<div>${esc(I.bt[i].n)}${i===I.st?' *':''} <b>${I.bt[i].r}</b> (${I.bt[i].b})</div>`:'').join('');
-  const W=I.bw[I.cb];$('o4').innerHTML='<span>'+B+'</span>'+(W?`<div>${esc(W.n)}<br><b>${ob(W.b)}-${W.m}-${W.r}-${W.w}</b></div>`:'');
-  $('o5').textContent=(I.fh?'FREE HIT · ':'')+info();$('o6').innerHTML=chips(I.ov)};
+  const tc=teamColors(S),batC=tc[I.bat]||DEF_TC[0],bowlC=tc[I.bowl]||DEF_TC[1];
+  $('oa').style.background=`linear-gradient(90deg,${batC},${bowlC})`;
+  $('o1').style.background=`linear-gradient(135deg,${batC},${shade(batC,-52)})`;
+  $('o1').textContent=S.t[I.bat];
+  $('o2').innerHTML=`<div class="o2-sc">${I.r}/${I.w}</div><div class="o2-ov">${ob(I.b)} / ${S.max} ov</div>`;
+  const B=[I.st,I.ns].map(i=>I.bt[i]?`<div class="o-brow${i===I.st?' st':''}">${i===I.st?'<span class="o-arr">▸</span>':'<span style="width:10px"></span>'}<span>${esc(I.bt[i].n)}</span><b>${I.bt[i].r}</b><span class="ob">(${I.bt[i].b})</span></div>`:'').join('');
+  const W=I.bw[I.cb];
+  $('o4').innerHTML=`<div class="o-bat">${B}</div>`+(W?`<div class="o-bowl"><div class="o-bname">${esc(W.n)}</div><div class="o-bfig">${ob(W.b)}-${W.m}-${W.r}-${W.w}</div></div>`:'');
+  $('o5').innerHTML=(I.fh?'<span class="ov-fh">FREE HIT</span>':'')+`<span>${esc(info())}</span>`;
+  $('o6').innerHTML=chips(I.ov)};
  const take=d=>{try{d=typeof d==='string'?JSON.parse(d):d;if(ok(d)){S=d;draw()}}catch(e){}};
  draw();const bc='BroadcastChannel' in window?new BroadcastChannel('cs-'+room):null;if(bc)bc.onmessage=e=>take(e.data);
  addEventListener('storage',e=>{if(e.key==='cs-state-'+room)take(e.newValue)});
  const sp=()=>{if(!window.Peer)return;const p=new Peer('cricsc-'+room);p.on('connection',c=>c.on('data',take));p.on('disconnected',()=>p.reconnect());p.on('error',()=>{try{p.destroy()}catch(e){}setTimeout(sp,5000)})};sp();
 }else{
-let H=[],tab=S?'sc':'mt',ui={},conn,peer,view=null;
+let H=[];try{H=JSON.parse(ls('cs-undo-'+room)||'[]');if(!Array.isArray(H))H=[]}catch(e){H=[]}
+let tab=S?'sc':'mt',ui={},conn,peer,view=null,syncT=null;
 const bc='BroadcastChannel' in window?new BroadcastChannel('cs-'+room):null;
 const opts=(l,sel,ex=[])=>l.map((n,i)=>ex.includes(i)?'':`<option value="${i}"${i===sel?' selected':''}>${esc(n)}</option>`).join('');
 const sr=(r,b)=>b?(r*100/b).toFixed(1):'-',ec=(r,b)=>b?(r*6/b).toFixed(2):'-';
-function save(){const j=JSON.stringify(S);ls('cs-state-'+room,j);if(bc)bc.postMessage(S);if(conn&&conn.open)conn.send(j);render()}
+function upsertMatch(M){
+ if(!ok(M))return;
+ const m=JSON.parse(ls('cs-matches')||'[]'),i=m.findIndex(x=>x.id===M.id),r=JSON.parse(JSON.stringify(M));
+ if(i<0)m.unshift(r);else m[i]=r;
+ ls('cs-matches',JSON.stringify(m));
+}
+function schedSync(){
+ if(!SS||!ok(S))return;
+ clearTimeout(syncT);
+ syncT=setTimeout(()=>{cUp(S)},1800);
+}
+function save(){
+ const j=JSON.stringify(S);
+ ls('cs-state-'+room,j);
+ ls('cs-undo-'+room,JSON.stringify(H.slice(-60)));
+ upsertMatch(S);
+ if(bc)bc.postMessage(S);
+ if(conn&&conn.open)conn.send(j);
+ schedSync();
+ render();
+}
 function act(fn){H.push(JSON.stringify(S));if(H.length>300)H.shift();fn();save()}
 function addBat(q){const I=cur();I.bt.push({n:S.sq[I.bat][q],q,r:0,b:0,f:0,s:0,o:null});return I.bt.length-1}
 function setBowl(q){const I=cur();let i=I.bw.findIndex(x=>x.q===q);if(i<0){I.bw.push({n:S.sq[I.bowl][q],q,b:0,r:0,m:0,w:0});i=I.bw.length-1}I.cb=i;I.lq=q}
@@ -500,8 +591,8 @@ function render(){
  if(tab==='sc'){
   if(!I)b='<div class="box"><h3>No active match</h3><p style="margin:0;color:var(--muted)">Go to the <b>Match</b> tab to set up teams and start scoring.</p><div class="row"><button class="bp sm" data-a="tab" data-t="mt">Set up match</button></div></div>';
   else{
-   const W=I.bw[I.cb],r=(i,k)=>I.bt[i]?`<div class="pl"><div class="pl-left"><span class="pl-name">${esc(I.bt[i].n)}</span>${k?'<span class="star">STRIKER</span>':''}</div><b>${I.bt[i].r} <span>(${I.bt[i].b})</span></b></div>`:'';
-   b=`<div class="hero">
+   const W=I.bw[I.cb],tc=teamColors(S),hc=tc[I.bat]||DEF_TC[0],r=(i,k)=>I.bt[i]?`<div class="pl"><div class="pl-left"><span class="pl-name">${esc(I.bt[i].n)}</span>${k?'<span class="star">STRIKER</span>':''}</div><b>${I.bt[i].r} <span>(${I.bt[i].b})</span></b></div>`:'';
+   b=`<div class="hero" style="background:linear-gradient(145deg,${hc} 0%,${shade(hc,-58)} 58%,#0b1428 100%)">
     <div class="hero-top"><span class="team-tag">${esc(S.t[I.bat])}</span><span class="inn-tag">Innings ${S.inn+1}</span></div>
     <div class="big">${I.r}/${I.w}</div>
     <div class="hero-ov">${ob(I.b)} / ${S.max} ov ${I.fh?'<span class="fh">FREE HIT</span>':''}</div>
@@ -519,13 +610,17 @@ function render(){
   const m=JSON.parse(ls('cs-matches')||'[]');
   b=view!==null&&m[view]?`<div style="padding:12px 14px 0"><button class="bu sm" data-a="back" style="width:100%">← Back to History</button></div>${card(m[view])}`:
    `<div class="box"><h3><span>Saved matches</span><button class="bp sm" data-a="pull">Sync</button></h3>
-   ${m.length?m.map((x,i)=>`<div class="hist-item" data-a="vw" data-i="${i}"><div><div class="hist-title">${esc(x.t[0])} vs ${esc(x.t[1])}</div><div class="hist-sub">${esc(x.res||'In progress')}</div></div><div class="hist-acts"><button class="bu sm" data-a="vw" data-i="${i}">View</button><button class="bw sm" data-a="del" data-i="${i}">✕</button></div></div>`).join(''):'<p style="margin:0;color:var(--muted)">Nothing saved yet. Save a match from the Card tab.</p>'}</div>`;
+   ${m.length?m.map((x,i)=>`<div class="hist-item" data-a="vw" data-i="${i}"><div><div class="hist-title">${esc(x.t[0])} vs ${esc(x.t[1])}</div><div class="hist-sub">${esc(x.res||'In progress')}</div></div><div class="hist-acts">${!x.res?`<button class="bp sm" data-a="res" data-i="${i}">Resume</button>`:''}<button class="bu sm" data-a="vw" data-i="${i}">View</button><button class="bw sm" data-a="del" data-i="${i}">✕</button></div></div>`).join(''):'<p style="margin:0;color:var(--muted)">Nothing saved yet. Matches auto-save as you score.</p>'}</div>`;
  }else{
-  const d=S||{t:['Team A','Team B'],sq:[0,1].map(t=>Array.from({length:11},(_,i)=>(t?'B':'A')+' Player '+(i+1))),max:20,first:0},g=`${location.href.split('?')[0].split('#')[0]}?view=overlay&room=${room}`;
+  const d=S||{t:['Team A','Team B'],tc:DEF_TC,sq:[0,1].map(t=>Array.from({length:11},(_,i)=>(t?'B':'A')+' Player '+(i+1))),max:20,first:0},g=`${location.href.split('?')[0].split('#')[0]}?view=overlay&room=${room}`;
+  const tc=teamColors(d);
+  const colPick=(idx,val)=>`<label>Team ${idx?'B':'A'} color</label><div class="col-row" id="cr${idx}">${SWATCHES.map(c=>`<button type="button" class="sw${c.toLowerCase()===val.toLowerCase()?' on':''}" style="background:${c}" data-a="swcol" data-t="${idx}" data-c="${c}" aria-label="${c}"></button>`).join('')}<input type="color" class="col-pick" id="c${idx}" value="${esc(val)}"></div>`;
   b=`<div class="box"><h3>New match</h3>
    <label>Team A name</label><input id="n0" value="${esc(d.t[0])}">
+   ${colPick(0,tc[0])}
    <label>Team A players (one per line, batting order)</label><textarea id="s0" rows="5">${esc(d.sq[0].join('\n'))}</textarea>
    <label>Team B name</label><input id="n1" value="${esc(d.t[1])}">
+   ${colPick(1,tc[1])}
    <label>Team B players (one per line)</label><textarea id="s1" rows="5">${esc(d.sq[1].join('\n'))}</textarea>
    <div class="row"><div><label>Overs</label><input id="mx" type="number" min="1" max="50" value="${d.max}"></div><div><label>Batting first</label><select id="bf"><option value="0">Team A</option><option value="1"${d.first?' selected':''}>Team B</option></select></div></div>
    <div class="row"><button class="bp" data-a="new">Start new match</button></div></div>
@@ -561,7 +656,9 @@ document.addEventListener('click',e=>{
  else if(k==='bowl')act(()=>{setBowl(v('p1'));I.pend=null;I.od=false});
  else if(k==='end'){act(endInn);if(S.res)sv(true)}
  else if(k==='new'){if(S&&!S.res&&!confirm('Replace the current match?'))return;const sq=[0,1].map(i=>$('s'+i).value.split('\n').map(x=>x.trim()).filter(Boolean));if(sq[0].length<2||sq[1].length<2)return alert('Each team needs at least 2 players');
-  const f=+$('bf').value;H=[];S={id:Date.now(),date:new Date().toISOString(),t:[$('n0').value||'Team A',$('n1').value||'Team B'],sq,max:Math.max(1,Math.min(50,+$('mx').value||20)),first:f,inn:0,res:null,inns:[mkInn(f)]};tab='sc';save()}
+  const f=+$('bf').value,tc=[$('c0')?.value||DEF_TC[0],$('c1')?.value||DEF_TC[1]];H=[];S={id:Date.now(),date:new Date().toISOString(),t:[$('n0').value||'Team A',$('n1').value||'Team B'],tc,sq,max:Math.max(1,Math.min(50,+$('mx').value||20)),first:f,inn:0,res:null,inns:[mkInn(f)]};tab='sc';save()}
+ else if(k==='swcol'){const inp=$('c'+d.t);if(inp)inp.value=d.c;$('cr'+d.t)?.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===d.c.toLowerCase()))}
+ else if(k==='res'){e.stopPropagation();const m=JSON.parse(ls('cs-matches')||'[]');if(ok(m[+d.i])){S=m[+d.i];H=[];tab='sc';view=null;save()}}
  else if(k==='save')sv();
  else if(k==='copy'){try{navigator.clipboard.writeText(txt(S));a.textContent='Copied ✓'}catch(e){}}
  else if(k==='dl'){const u=URL.createObjectURL(new Blob([txt(S)],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=(S.t[0]+'-vs-'+S.t[1]).replace(/\W+/g,'-')+'.txt';l.click()}

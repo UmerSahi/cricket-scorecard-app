@@ -734,7 +734,7 @@ function modal(){
   h=`<h3>Wicket</h3><label>How out</label><select id="w1">${['Bowled','Caught','LBW','Run out','Stumped','Hit wicket'].map(x=>`<option>${x}</option>`).join('')}</select><label>Fielder (caught, stumped, run out)</label><select id="w2"><option value="">–</option>${sq.map(n=>`<option>${esc(n)}</option>`).join('')}</select><label>Who is out (run out)</label><select id="w3"><option value="st">${esc(I.bt[I.st].n)}</option><option value="ns">${esc(I.bt[I.ns].n)}</option></select><label>Runs completed (run out)</label><select id="w4"><option>0</option><option>1</option><option>2</option><option>3</option></select><label>Delivery</label><select id="w5"><option value="n">Normal ball</option><option value="wd">Wide</option><option value="nb">No ball</option></select><div class="row"><button class="bw" data-a="wk">Confirm wicket</button><button class="bu" data-a="x">Cancel</button></div>`;
  }
  else if(ui.m==='ot'){
-  h=`<h3>Overthrow Runs</h3><p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Quick total (runs ran + overthrow):</p><div class="g g4" style="padding:0">${[5,6,7,8].map(n=>`<button data-a="otq" data-n="${n}">${n}</button>`).join('')}</div><label style="margin-top:14px">Or custom: Runs ran off bat</label><select id="otr"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select><label>Overthrow runs</label><select id="oto"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4 (Boundary)</option></select><div class="row"><button class="bp" data-a="otc">Add Overthrow</button><button class="bu" data-a="x">Cancel</button></div>`;
+  h=`<h3>Overthrow Runs</h3><p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Quick bat overthrow (runs ran + boundary/overthrow):</p><div class="g g4" style="padding:0">${[5,6,7,8].map(n=>`<button data-a="otq" data-n="${n}">${n}</button>`).join('')}</div><label style="margin-top:14px">Or custom by ball contact (Law 19.8)</label><select id="ott"><option value="bat">Bat hit the ball (credited to batter)</option><option value="by">No bat · Bye (team extra)</option><option value="lb">No bat · Leg bye (team extra)</option><option value="wd">No bat · Wide (wides extra)</option><option value="nb">Bat · No ball + bat runs</option><option value="nbby">No bat · No ball + byes</option></select><label>Runs completed / crossed</label><select id="otr"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><label>Overthrow runs</label><select id="oto"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4 (Boundary)</option></select><div class="row"><button class="bp" data-a="otc">Add Overthrow</button><button class="bu" data-a="x">Cancel</button></div>`;
  }
  else if(ui.m&&ui.m.startsWith('e')){
   const t=ui.m.slice(1),mx=t==='nb'?6:4,st=t==='by'||t==='lb'?1:0;
@@ -818,7 +818,7 @@ document.addEventListener('click',e=>{
  const k=a.dataset.a,d=a.dataset,I=S&&cur(),v=id=>$(id)&&+$(id).value;
  if(k==='tab'){tab=d.t;view=null;ui={};render()}
  else if(k==='r')act(()=>ev({bat:+d.n}));
- else if(k==='m'){ui.m=d.t==='wk'?'wk':'e'+d.t;render()}
+ else if(k==='m'){ui.m=(d.t==='wk'||d.t==='ot')?d.t:'e'+d.t;render()}
  else if(k==='x'){ui={};render()}
  else if(k==='ex'){ui={};act(()=>{const n=+d.n,t=d.t;ev(t==='wd'?{wd:1+n}:t==='nb'?{nb:1,bat:n}:t==='nbby'?{nb:1,by:n}:t==='nblb'?{nb:1,lb:n}:t==='by'?{by:n}:{lb:n})})}
  else if(k==='wk'){const w={how:$('w1').value,f:$('w2').value,out:$('w3').value},dl=$('w5').value,ro=w.how==='Run out',r=ro?+$('w4').value:0;if(!ro)w.out='st';
@@ -827,7 +827,7 @@ document.addEventListener('click',e=>{
   if(dl==='wd'&&!ro&&w.how!=='Stumped'&&w.how!=='Hit wicket')return alert('On a wide: stumped, run out or hit wicket only');
   ui={};act(()=>ev(dl==='wd'?{wd:1+r,w}:dl==='nb'?{nb:1,bat:r,w}:{bat:r,w}))}
  else if(k==='otq'){ui={};act(()=>ev({bat:+d.n,ot:true,ot4:+d.n>=5}))}
- else if(k==='otc'){const r=+($('otr')?.value||0),o=+($('oto')?.value||0);ui={};act(()=>ev({bat:r+o,ot:true,ot4:o===4}))}
+ else if(k==='otc'){const tp=$('ott')?.value||'bat',r=+($('otr')?.value||0),o=+($('oto')?.value||0),tot=r+o;ui={};act(()=>ev(tp==='by'?{by:tot}:tp==='lb'?{lb:tot}:tp==='wd'?{wd:1+tot}:tp==='nb'?{nb:1,bat:tot,ot:true,ot4:o===4}:tp==='nbby'?{nb:1,by:tot}:{bat:tot,ot:true,ot4:o===4}))}
  else if(k==='sw')act(()=>[I.st,I.ns]=[I.ns,I.st]);
  else if(k==='undo'){if(H.length){S=JSON.parse(H.pop());ui={};save()}}
  else if(k==='open'){if(v('p1')===v('p2'))return alert('Pick two different batters');act(()=>{I.st=addBat(v('p1'));I.ns=addBat(v('p2'));setBowl(v('p3'));I.pend=null})}

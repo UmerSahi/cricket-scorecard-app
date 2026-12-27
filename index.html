@@ -292,55 +292,64 @@ td small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 
 /* OBS Broadcast Overlay mode */
 body.ov{background:transparent;padding:0;overflow:hidden}
+@keyframes pulseLive{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
 .bar{
  position:fixed;left:24px;bottom:24px;
- width:min(860px,calc(100vw - 48px));
- font-weight:700;border-radius:14px;overflow:hidden;
- background:rgba(9,14,26,.92);
- border:1px solid rgba(255,255,255,.14);
- box-shadow:0 16px 42px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.4);
- backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ width:min(880px,calc(100vw - 48px));
+ font-weight:700;border-radius:18px;overflow:hidden;
+ background:rgba(8,13,24,.88);
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 22px 50px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.14);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
 }
 .ov-accent{height:4px;width:100%;background:linear-gradient(90deg,#2563eb,#059669)}
 .r1{display:flex;align-items:stretch;flex-wrap:nowrap}
-.r1>div{padding:10px 16px;display:flex;align-items:center;gap:10px}
+.r1>div{padding:11px 16px;display:flex;align-items:center;gap:10px}
 #o1{
- font-size:20px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;
- color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);
- min-width:130px;justify-content:center;
- border-right:1px solid rgba(255,255,255,.14);
+ position:relative;overflow:hidden;
+ font-size:19px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+ color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);
+ min-width:142px;justify-content:center;gap:8px;
+ border-right:1px solid rgba(255,255,255,.16);
 }
+#o1::after{
+ content:'';position:absolute;inset:0;
+ background:linear-gradient(120deg,rgba(255,255,255,.16) 0%,transparent 48%);
+ pointer-events:none;
+}
+.ov-live{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:pulseLive 1.8s infinite;flex:none}
 #o2{
- background:linear-gradient(180deg,rgba(15,23,42,.95),rgba(9,13,24,.98));
- padding:8px 18px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
- border-right:1px solid rgba(255,255,255,.1);min-width:132px;
+ background:linear-gradient(180deg,rgba(15,23,42,.95),rgba(7,11,20,.98));
+ padding:9px 20px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
+ border-right:1px solid rgba(255,255,255,.1);min-width:144px;
 }
-.o2-sc{font-size:32px;font-weight:900;color:#fbbf24;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(251,191,36,.28)}
-.o2-ov{font-size:12px;font-weight:700;color:#cbd5e1;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+.o2-sc{font-size:34px;font-weight:900;color:#fbbf24;line-height:1;letter-spacing:-.5px;font-variant-numeric:tabular-nums;text-shadow:0 2px 16px rgba(251,191,36,.32)}
+.o2-ov{font-size:11.5px;font-weight:700;color:#cbd5e1;letter-spacing:.5px;text-transform:uppercase;font-variant-numeric:tabular-nums}
 #o4{
- background:linear-gradient(180deg,rgba(19,30,52,.92),rgba(13,20,36,.96));
+ background:linear-gradient(180deg,rgba(17,27,48,.9),rgba(11,18,33,.95));
  font-size:15px;flex:1;justify-content:space-between;gap:18px;min-width:0;
 }
-.o-bat{display:flex;flex-direction:column;gap:3px;min-width:0}
-.o-brow{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;color:#e2e8f0}
+.o-bat{display:flex;flex-direction:column;gap:4px;min-width:0}
+.o-brow{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;color:#cbd5e1}
 .o-brow.st{color:#fff;font-weight:800}
-.o-arr{color:#fbbf24;font-size:12px}
-.o-brow b{color:#fbbf24;font-variant-numeric:tabular-nums;margin-left:4px}
-.o-brow span.ob{color:#94a3b8;font-weight:500;font-size:13px}
+.o-arr{color:#fbbf24;font-size:11px;text-shadow:0 0 8px rgba(251,191,36,.6)}
+.o-brow b{color:#fbbf24;font-variant-numeric:tabular-nums;margin-left:4px;font-size:16px}
+.o-brow span.ob{color:#94a3b8;font-weight:500;font-size:12.5px}
 .o-bowl{
  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
- padding-left:16px;border-left:1px solid rgba(255,255,255,.1);white-space:nowrap;
+ padding-left:18px;border-left:1px solid rgba(255,255,255,.12);white-space:nowrap;gap:2px;
 }
-.o-bname{font-size:13px;color:#93c5fd;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.o-bfig{font-size:17px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.o-btag{font-size:9.5px;font-weight:800;letter-spacing:.8px;color:#60a5fa;background:rgba(59,130,246,.16);padding:2px 6px;border-radius:5px;border:1px solid rgba(59,130,246,.3)}
+.o-bname{font-size:13px;color:#e2e8f0;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.o-bfig{font-size:17px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
 .r2{
  display:flex;justify-content:space-between;align-items:center;
- background:rgba(6,10,19,.96);border-top:1px solid rgba(255,255,255,.09);
- padding:8px 16px;font-size:13.5px;gap:14px;color:#cbd5e1;
+ background:rgba(5,9,17,.96);border-top:1px solid rgba(255,255,255,.09);
+ padding:8px 18px;font-size:13.5px;gap:14px;color:#cbd5e1;
 }
-#o5{font-weight:600;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
-.ov-fh{background:#ef4444;color:#fff;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:900;letter-spacing:.5px;box-shadow:0 0 12px rgba(239,68,68,.6)}
-.r2 .chips{padding:0;min-height:0}.r2 .chips span{min-width:27px;height:27px;font-size:12px}
+#o5{font-weight:600;letter-spacing:.25px;display:flex;align-items:center;gap:8px}
+.ov-fh{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.6px;box-shadow:0 0 14px rgba(239,68,68,.65)}
+.r2 .chips{padding:0;min-height:0}.r2 .chips span{min-width:27px;height:27px;font-size:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 </style>
 </head>
 <body>
@@ -386,11 +395,11 @@ if(OV){
   const tc=teamColors(S),batC=tc[I.bat]||DEF_TC[0],bowlC=tc[I.bowl]||DEF_TC[1];
   $('oa').style.background=`linear-gradient(90deg,${batC},${bowlC})`;
   $('o1').style.background=`linear-gradient(135deg,${batC},${shade(batC,-52)})`;
-  $('o1').textContent=S.t[I.bat];
+  $('o1').innerHTML=`<span class="ov-live"></span><span>${esc(S.t[I.bat])}</span>`;
   $('o2').innerHTML=`<div class="o2-sc">${I.r}/${I.w}</div><div class="o2-ov">${ob(I.b)} / ${S.max} ov</div>`;
   const B=[I.st,I.ns].map(i=>I.bt[i]?`<div class="o-brow${i===I.st?' st':''}">${i===I.st?'<span class="o-arr">▸</span>':'<span style="width:10px"></span>'}<span>${esc(I.bt[i].n)}</span><b>${I.bt[i].r}</b><span class="ob">(${I.bt[i].b})</span></div>`:'').join('');
   const W=I.bw[I.cb];
-  $('o4').innerHTML=`<div class="o-bat">${B}</div>`+(W?`<div class="o-bowl"><div class="o-bname">${esc(W.n)}</div><div class="o-bfig">${ob(W.b)}-${W.m}-${W.r}-${W.w}</div></div>`:'');
+  $('o4').innerHTML=`<div class="o-bat">${B}</div>`+(W?`<div class="o-bowl"><div style="display:flex;align-items:center;gap:6px"><span class="o-btag">BOWL</span><span class="o-bname">${esc(W.n)}</span></div><div class="o-bfig">${ob(W.b)}-${W.m}-${W.r}-${W.w}</div></div>`:'');
   $('o5').innerHTML=(I.fh?'<span class="ov-fh">FREE HIT</span>':'')+`<span>${esc(info())}</span>`;
   $('o6').innerHTML=chips(I.ov)};
  const take=d=>{try{d=typeof d==='string'?JSON.parse(d):d;if(ok(d)){S=d;draw()}}catch(e){}};
@@ -430,7 +439,7 @@ function setBowl(q){const I=cur();let i=I.bw.findIndex(x=>x.q===q);if(i<0){I.bw.
 function ev(o){const I=cur(),B=I.bt[I.st],W=I.bw[I.cb];if(I.pend||S.res)return;
  const bat=o.bat||0,wd=o.wd||0,nb=o.nb||0,by=o.by||0,lb=o.lb||0,legal=!(wd||nb);
  I.r+=bat+wd+nb+by+lb;I.ex.wd+=wd;I.ex.nb+=nb;I.ex.by+=by;I.ex.lb+=lb;W.r+=bat+wd+nb;I.ovr+=bat+wd+nb;
- if(!wd)B.b++;if(!wd&&!by&&!lb){B.r+=bat;if(bat==4)B.f++;if(bat==6)B.s++}
+ if(!wd)B.b++;if(!wd&&!by&&!lb){B.r+=bat;if(bat==4||o.ot4)B.f++;if(bat==6&&!o.ot)B.s++}
  if(I.fresh){I.ov=[];I.fresh=false}
  let L=wd?'Wd'+(wd>1?'+'+(wd-1):''):nb?'NB'+(bat?'+'+bat:'')+(by?'+'+by+'b':'')+(lb?'+'+lb+'lb':''):by?'B'+by:lb?'LB'+lb:bat?String(bat):'•';
  const run=wd?wd-1:bat+by+lb;
@@ -527,6 +536,7 @@ function sv(q){
  cUp(S);
 }
 function bTable(I,M){
+ if(I.skip)return`<div class="meta-note" style="padding:10px 4px">1st innings skipped · Target set: <b>${I.r+1}</b></div>`;
  const q=M.sq[I.bat];
  const rows=I.bt.map(b=>`<tr><td>${esc(b.n)}<small>${b.o?esc(b.o):'not out'}</small></td><td><b>${b.r}</b></td><td>${b.b}</td><td>${b.f}</td><td>${b.s}</td><td>${sr(b.r,b.b)}</td></tr>`).join('');
  const dnb=q.filter((_,i)=>!I.bt.some(b=>b.q===i));const e=I.ex,et=e.wd+e.nb+e.by+e.lb;
@@ -543,6 +553,7 @@ function card(M){
 function txt(M){
  let s=M.t[0]+' vs '+M.t[1]+'\n'+(M.res||'In progress')+'\n';
  M.inns.forEach((I,k)=>{
+  if(I.skip){s+=`\n${M.t[I.bat]} Innings ${k+1}: ${I.r}/${I.w} (Target set: ${I.r+1})\n`;return}
   s+=`\n${M.t[I.bat]} Innings ${k+1}: ${I.r}/${I.w} (${ob(I.b)} ov)\n`;
   I.bt.forEach(b=>s+=`${b.n} ${b.o||'not out'} ${b.r}(${b.b}) 4s:${b.f} 6s:${b.s}\n`);
   const e=I.ex;s+=`Extras ${e.wd+e.nb+e.by+e.lb} (b ${e.by}, lb ${e.lb}, w ${e.wd}, nb ${e.nb})\nFOW: ${I.fow.join(', ')}\nBowling:\n`;
@@ -586,6 +597,7 @@ function downloadScorecardImg(M){
  };
  let Hh=215;
  const innMeta=M.inns.map(I=>{
+  if(I.skip){const h=66+56;Hh+=h+26;return{dnbL:[],fowL:[],h}}
   const dnb=M.sq[I.bat].filter((_,i)=>!I.bt.some(b=>b.q===i));
   const dnbL=dnb.length?wrap('Did not bat: '+dnb.join(', '),CW-36):[];
   const fowL=I.fow.length?wrap('Fall of wickets: '+I.fow.join(' · '),CW-36):[];
@@ -634,6 +646,11 @@ function downloadScorecardImg(M){
   g.fillStyle='#fbbf24';g.font=`900 28px ${F}`;g.textAlign='right';
   g.fillText(`${I.r}/${I.w} (${ob(I.b)} ov)`,P+CW-24,y+43);
   y+=66;
+  if(I.skip){
+   g.fillStyle='#94a3b8';g.font=`600 18px ${F}`;g.textAlign='left';
+   g.fillText(`1st innings skipped  ·  Target set: ${I.r+1} runs`,P+24,y+35);
+   y+=56+26;return;
+  }
 
   // Batting table header
   const colX=[P+24,P+560,P+690,P+810,P+920,P+CW-24];
@@ -716,6 +733,9 @@ function modal(){
   const sq=S.sq[I.bowl];
   h=`<h3>Wicket</h3><label>How out</label><select id="w1">${['Bowled','Caught','LBW','Run out','Stumped','Hit wicket'].map(x=>`<option>${x}</option>`).join('')}</select><label>Fielder (caught, stumped, run out)</label><select id="w2"><option value="">–</option>${sq.map(n=>`<option>${esc(n)}</option>`).join('')}</select><label>Who is out (run out)</label><select id="w3"><option value="st">${esc(I.bt[I.st].n)}</option><option value="ns">${esc(I.bt[I.ns].n)}</option></select><label>Runs completed (run out)</label><select id="w4"><option>0</option><option>1</option><option>2</option><option>3</option></select><label>Delivery</label><select id="w5"><option value="n">Normal ball</option><option value="wd">Wide</option><option value="nb">No ball</option></select><div class="row"><button class="bw" data-a="wk">Confirm wicket</button><button class="bu" data-a="x">Cancel</button></div>`;
  }
+ else if(ui.m==='ot'){
+  h=`<h3>Overthrow Runs</h3><p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Quick total (runs ran + overthrow):</p><div class="g g4" style="padding:0">${[5,6,7,8].map(n=>`<button data-a="otq" data-n="${n}">${n}</button>`).join('')}</div><label style="margin-top:14px">Or custom: Runs ran off bat</label><select id="otr"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select><label>Overthrow runs</label><select id="oto"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4 (Boundary)</option></select><div class="row"><button class="bp" data-a="otc">Add Overthrow</button><button class="bu" data-a="x">Cancel</button></div>`;
+ }
  else if(ui.m&&ui.m.startsWith('e')){
   const t=ui.m.slice(1),mx=t==='nb'?6:4,st=t==='by'||t==='lb'?1:0;
   h=`<h3>${{wd:'Wide: extra runs (all count as wides)',nb:'No ball: runs off bat',by:'Byes',lb:'Leg byes'}[t]}</h3><div class="g g4" style="padding:0">${Array.from({length:mx-st+1},(_,i)=>`<button data-a="ex" data-t="${t}" data-n="${i+st}">${i+st}</button>`).join('')}</div>${t==='nb'?[['nbby','No ball + byes'],['nblb','No ball + leg byes']].map(([c,l])=>`<h3 style="margin:14px 0 6px">${l}</h3><div class="g g4" style="padding:0">${[1,2,3,4].map(n=>`<button data-a="ex" data-t="${c}" data-n="${n}">${n}</button>`).join('')}</div>`).join(''):''}<div class="row"><button class="bu" data-a="x">Cancel</button></div>`;
@@ -757,7 +777,7 @@ function render(){
    <div class="chips-wrap"><span class="chips-lbl">This Over</span><div class="chips">${I.ov.length?chips(I.ov):'<span style="color:var(--muted);background:none;border:0;font-weight:500;font-size:12px">Waiting for 1st ball</span>'}</div></div>
    <div class="g">${[0,1,2,3,4,6].map(n=>`<button class="${n===4?'run-4':n===6?'run-6':''}" data-a="r" data-n="${n}">${n}</button>`).join('')}</div>
    <div class="g g4"><button class="bx" data-a="m" data-t="wd">Wide</button><button class="bx" data-a="m" data-t="nb">No ball</button><button class="bx" data-a="m" data-t="by">Bye</button><button class="bx" data-a="m" data-t="lb">Leg bye</button></div>
-   <div class="g"><button class="bw" data-a="m" data-t="wk">Wicket</button><button class="bu" data-a="sw">Swap</button><button class="bu" data-a="undo">Undo</button></div>
+   <div class="g g4"><button class="bw" data-a="m" data-t="wk">Wicket</button><button class="bx" data-a="m" data-t="ot">Overthrow</button><button class="bu" data-a="sw">Swap</button><button class="bu" data-a="undo">Undo</button></div>
    ${!S.res?`<div class="g" style="grid-template-columns:1fr"><button class="bu sm" data-a="finish">Finish & Save Match</button></div>`:`<div class="g" style="grid-template-columns:1fr"><button class="bp sm" data-a="rematch">Play Rematch</button></div>`}`;
   }
  }else if(tab==='cd'){
@@ -778,7 +798,8 @@ function render(){
    <label>Team B name</label><input id="n1" value="${esc(d.t[1])}">
    ${colPick(1,tc[1])}
    <label>Team B players (one per line)</label><textarea id="s1" rows="5">${esc(d.sq[1].join('\n'))}</textarea>
-   <div class="row"><div><label>Overs</label><input id="mx" type="number" min="1" max="50" value="${d.max}"></div><div><label>Batting first</label><select id="bf"><option value="0">Team A</option><option value="1"${d.first?' selected':''}>Team B</option></select></div></div>
+   <div class="row"><div><label>Overs</label><input id="mx" type="number" min="1" max="50" value="${d.max}"></div><div><label id="bfl">Batting first</label><select id="bf"><option value="0">Team A</option><option value="1"${d.first?' selected':''}>Team B</option></select></div></div>
+   <div class="row"><div><label>Start from</label><select id="si" onchange="document.getElementById('tgw').style.display=this.value==='1'?'block':'none';document.getElementById('bfl').textContent=this.value==='1'?'Chasing team':'Batting first'"><option value="0">1st Innings (Full match)</option><option value="1">2nd Innings (Target)</option></select></div><div id="tgw" style="display:none"><label>Target runs</label><input id="tg" type="number" min="2" max="999" value="150"></div></div>
    <div class="row"><button class="bp" data-a="new">Start new match</button></div></div>
    <div class="box"><h3>Stream overlay (OBS)</h3><div style="color:var(--muted);font-size:13px">Room code: <b style="color:var(--text)">${room}</b></div><input id="lk" readonly style="margin-top:8px" value="${esc(g)}"><div class="row"><button class="bu sm" data-a="lk">Copy overlay link</button></div></div>
    <div class="box"><h3><span>Account & Cloud</span>${isAdmin()?'<span class="badge-admin">Admin</span>':''}</h3>
@@ -805,6 +826,8 @@ document.addEventListener('click',e=>{
   if(dl==='nb'&&!ro)return alert('On a no ball only a run out is allowed');
   if(dl==='wd'&&!ro&&w.how!=='Stumped'&&w.how!=='Hit wicket')return alert('On a wide: stumped, run out or hit wicket only');
   ui={};act(()=>ev(dl==='wd'?{wd:1+r,w}:dl==='nb'?{nb:1,bat:r,w}:{bat:r,w}))}
+ else if(k==='otq'){ui={};act(()=>ev({bat:+d.n,ot:true,ot4:+d.n>=5}))}
+ else if(k==='otc'){const r=+($('otr')?.value||0),o=+($('oto')?.value||0);ui={};act(()=>ev({bat:r+o,ot:true,ot4:o===4}))}
  else if(k==='sw')act(()=>[I.st,I.ns]=[I.ns,I.st]);
  else if(k==='undo'){if(H.length){S=JSON.parse(H.pop());ui={};save()}}
  else if(k==='open'){if(v('p1')===v('p2'))return alert('Pick two different batters');act(()=>{I.st=addBat(v('p1'));I.ns=addBat(v('p2'));setBowl(v('p3'));I.pend=null})}
@@ -812,7 +835,10 @@ document.addEventListener('click',e=>{
  else if(k==='bowl')act(()=>{setBowl(v('p1'));I.pend=null;I.od=false});
  else if(k==='end'){act(endInn);if(S.res)sv(true)}
  else if(k==='new'){if(S&&!S.res&&!confirm('Replace the current match?'))return;const sq=[0,1].map(i=>$('s'+i).value.split('\n').map(x=>x.trim()).filter(Boolean));if(sq[0].length<2||sq[1].length<2)return alert('Each team needs at least 2 players');
-  const f=+$('bf').value,tc=[$('c0')?.value||DEF_TC[0],$('c1')?.value||DEF_TC[1]];H=[];S={id:Date.now(),date:new Date().toISOString(),t:[$('n0').value||'Team A',$('n1').value||'Team B'],tc,sq,max:Math.max(1,Math.min(50,+$('mx').value||20)),first:f,inn:0,res:null,inns:[mkInn(f)]};tab='sc';save()}
+  const f=+$('bf').value,mx=Math.max(1,Math.min(50,+$('mx').value||20)),tc=[$('c0')?.value||DEF_TC[0],$('c1')?.value||DEF_TC[1]],s2=$('si')?.value==='1';
+  let inns=[mkInn(f)],inn=0;
+  if(s2){const tg=Math.max(2,+($('tg')?.value||0));if(!tg||tg<2)return alert('Enter a valid target (2 or more)');const i1=mkInn(1-f);i1.r=tg-1;i1.b=mx*6;i1.pend=null;i1.skip=true;inns=[i1,mkInn(f)];inn=1}
+  H=[];S={id:Date.now(),date:new Date().toISOString(),t:[$('n0').value||'Team A',$('n1').value||'Team B'],tc,sq,max:mx,first:s2?1-f:f,inn,res:null,inns};tab='sc';save()}
  else if(k==='swcol'){const inp=$('c'+d.t);if(inp)inp.value=d.c;$('cr'+d.t)?.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===d.c.toLowerCase()))}
  else if(k==='res'){e.stopPropagation();const m=JSON.parse(ls('cs-matches')||'[]');if(ok(m[+d.i])){S=m[+d.i];H=[];tab='sc';view=null;save()}}
  else if(k==='finish')finishMatch();
